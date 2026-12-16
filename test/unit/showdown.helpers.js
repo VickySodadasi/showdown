@@ -57,7 +57,7 @@ describe('encodeEmailAddress()', function () {
 
     it('should decode to the original email', function () {
       let decoded = encoded.replace(/&#(\d+);/g, function (wm, cc) {
-        return String.fromCharCode(parseInt(cc, 10));
+        return String.fromCharCode(Number.parseInt(cc, 10));
       });
       expect(decoded).toBe(longEmail);
     });
